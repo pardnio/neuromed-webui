@@ -8,7 +8,7 @@
         opacity: 0 !important;
       }
     </style>
-    <title>Agenvoy</title>
+    <title>NeuroTeam</title>
     <link rel="icon" type="image/svg+xml" href="/public/logo-min.svg" />
     <link rel="manifest" href="/public/manifest.json" />
     <link rel="apple-touch-icon" href="/public/icon-192.png" />
@@ -16,7 +16,7 @@
     <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Agenvoy" />
+    <meta name="apple-mobile-web-app-title" content="NeuroTeam" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="stylesheet" href="/vendor/fontawesome/css/brands.min.css" />
     <link rel="stylesheet" href="/vendor/fontawesome/css/fontawesome.min.css" />
@@ -32,7 +32,7 @@
       <!---->
       <header>
         <img src="/public/logo-min.svg" :alt="i18n.text_logo" />
-        <a href="/">Agenvoy</a>
+        <a href="https://github.com/neurowatt-dev/NeuroMed-AI" target="_blank" rel="noreferrer">NeuroTeam</a>
         <button type="button" @click="show_tab">
           <span class="material-symbols-outlined"> right_panel_close </span>
         </button>
@@ -273,7 +273,7 @@
               <div class="label">
                 <strong>{{ i18n.title_license }}</strong>
                 <p>{{ i18n.hint_license_prefix }}<a href="https://pardn.io/" target="_blank" rel="noreferrer">{{ i18n.label_author }}</a>{{ i18n.hint_license_suffix }}</p>
-                <a href="https://github.com/pardnchiu/Agenvoy" target="_blank" rel="noreferrer">{{ i18n.text_source }}</a>
+                <a href="https://github.com/agenvoy/Agenvoy" target="_blank" rel="noreferrer">{{ i18n.text_source }}</a>
                 <p>{{ i18n.hint_license_removal }}</p>
               </div>
               <div class="row">
@@ -288,20 +288,20 @@
                 <p>{{ i18n.hint_license_removal }}</p>
               </div>
               <div class="row">
-                <span>agenvoy.com</span>
+                <div></div>
                 <a class="submit" href="https://agenvoy.com/docs/" target="_blank" rel="noreferrer">{{ i18n.text_open }}</a>
               </div>
             </div>
-            <div :if="update.show == true" class="card" id="system-update-card">
+            <div class="card" id="system-update-card">
               <div class="label">
-                <strong id="system-update-title">{{ update.title }}</strong>
+                <strong>{{ i18n.text_update }}</strong>
                 <p>{{ i18n.hint_update }}</p>
-                <a :if="update.release != empty" id="system-release" :href="{{update.release}}" target="_blank" rel="noreferrer">{{ i18n.link_release_notes }}</a>
+                <a href="https://github.com/agenvoy/Agenvoy/releases" target="_blank" rel="noreferrer">{{ i18n.link_release_notes }}</a>
               </div>
               <div class="row">
-                <span id="system-version">{{ update.version }}</span>
+                <div></div>
                 <button :if="update.busy == true" id="system-update" type="button" class="submit" disabled>{{ i18n.button_opened_in_terminal }}</button>
-                <button :elif="update.available == true" id="system-update" type="button" class="submit" @click="system_update">{{ i18n.text_update }}</button>
+                <button :else id="system-update" type="button" class="submit" @click="system_update">{{ i18n.text_update }}</button>
               </div>
             </div>
             <div class="card">

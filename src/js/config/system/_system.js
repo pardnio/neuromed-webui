@@ -108,7 +108,7 @@ function systemInitData() {
     adminShow: false,
     adminChannel: "",
     adminOptions: [],
-    update: { show: false, title: i18n("text_update"), version: "", release: "", available: false, busy: false },
+    update: { busy: false },
   };
 }
 
@@ -118,18 +118,8 @@ function flag(on) {
 
 async function updateData() {
   const detail = await systemUpdateInfo();
-  const available = hasNewVersion(detail);
-  renderUpdateEntry(available, detail.latest);
-  return {
-    update: {
-      show: available,
-      title: detail.ok && detail.latest ? i18n("title_update_version", detail.latest) : i18n("text_update"),
-      version: detail.ok ? detail.version : i18n("label_latest_unavailable", detail.version || i18n("text_unknown")),
-      release: detail.ok && detail.latest ? RELEASE_TAG_URL + encodeURIComponent(detail.latest) : "",
-      available: detail.ok && available,
-      busy: false,
-    },
-  };
+  renderUpdateEntry(hasNewVersion(detail), detail.latest);
+  return { update: { busy: false } };
 }
 
 async function loadSystemPage() {
@@ -297,13 +287,7 @@ function openLanPopup() {
 }
 
 async function runSystemUpdate() {
-  const detail = await systemUpdateInfo();
-  if (detail.ok && !hasNewVersion(detail)) {
-    Object.assign(pageApp.data, await updateData());
-    return;
-  }
-  const target = detail.ok ? `${detail.version} → ${detail.latest}` : i18n("label_latest_release");
-  if (!confirm(i18n("confirm_install", target))) {
+  if (!confirm(i18n("confirm_install", i18n("label_latest_release")))) {
     return;
   }
   pageApp.data.update = Object.assign({}, pageApp.data.update, { busy: true });

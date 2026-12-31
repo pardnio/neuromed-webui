@@ -97,6 +97,11 @@
       min-width: 0;
     }
 
+    > div {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
     > span {
       flex: 1 1 auto;
       min-width: 0;

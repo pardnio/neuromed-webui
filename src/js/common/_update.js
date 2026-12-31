@@ -16,16 +16,7 @@ function renderUpdateEntry(available, latest) {
 
 async function checkUpdate() {
   const detail = await systemUpdateInfo();
-  const available = hasNewVersion(detail);
-  renderUpdateEntry(available, detail.latest);
-  const button = $("#system-update");
-  if (button) {
-    button.hidden = !available;
-  }
-  const card = $("#system-update-card");
-  if (card) {
-    card.hidden = !available;
-  }
+  renderUpdateEntry(hasNewVersion(detail), detail.latest);
 }
 
 function watchUpdate() {
