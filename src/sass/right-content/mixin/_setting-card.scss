@@ -97,9 +97,22 @@
       min-width: 0;
     }
 
+<<<<<<< HEAD
     > div {
       flex: 1 1 auto;
       min-width: 0;
+=======
+    &:has(> input[data-field="secret"]) {
+      flex-wrap: wrap;
+
+      > input {
+        flex-basis: 0;
+      }
+
+      > input[data-field="secret"] {
+        flex-basis: 100%;
+      }
+>>>>>>> 0f39ab99708e3d9d23ff203695bd92e220414ce4
     }
 
     > span {
